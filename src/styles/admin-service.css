@@ -1,0 +1,227 @@
+/* =========================================
+   1. LAYOUT UTAMA (DARK MODE)
+   ========================================= */
+.admin-container {
+  padding: 30px;
+  background-color: #1a1a2e; /* Latar Gelap Utama */
+  min-height: 100vh;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.header {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #2a2a4a;
+  padding-bottom: 15px;
+}
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+  color: #fff;
+}
+.header p {
+  color: #a0a0a0;
+  margin: 0;
+}
+
+/* =========================================
+   2. TABEL DATA (CARD STYLE)
+   ========================================= */
+.table-responsive {
+  background-color: #16213e; /* Latar Card Tabel */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  border: 1px solid #2a2a4a;
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.custom-table th {
+  background-color: #0f3460;
+  color: #fff;
+  padding: 15px;
+  text-align: left;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+}
+
+.custom-table td {
+  padding: 15px;
+  border-bottom: 1px solid #2a2a4a;
+  vertical-align: top;
+  color: #cbd5e1;
+}
+
+.custom-table tr:hover {
+  background-color: #1f2f55; /* Efek Hover Baris */
+}
+
+/* Typography Khusus Tabel */
+.device-tag {
+  background-color: #4361ee;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* =========================================
+   3. STATUS BADGES
+   ========================================= */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.badge.warning { background-color: #f72585; color: white; } /* Pending */
+.badge.processing { background-color: #4895ef; color: white; } /* Proses */
+.badge.success { background-color: #4cc9f0; color: #000; }    /* Selesai */
+.badge.danger { background-color: #e63946; color: white; }    /* Batal */
+
+/* =========================================
+   4. TOMBOL AKSI
+   ========================================= */
+button { transition: 0.2s; }
+
+.btn-edit {
+  background-color: #ffc107;
+  color: #000;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-right: 8px;
+  font-weight: bold;
+}
+.btn-edit:hover { background-color: #e0a800; }
+
+.btn-delete {
+  background-color: #ef233c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-delete:hover { background-color: #d90429; }
+
+/* =========================================
+   5. MODAL (POPUP FORM)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Latar belakang lebih gelap */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s;
+}
+
+.modal-content {
+  background: white; /* Modal tetap putih agar kontras */
+  color: #333;      /* Teks hitam di dalam modal */
+  padding: 25px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.modal-header h3 { margin: 0; color: #333; }
+
+.close-btn {
+  background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #666;
+}
+.close-btn:hover { color: #000; }
+
+/* Form di dalam Modal */
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Footer Modal */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btn-cancel {
+  background: #e9ecef;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-cancel:hover { background: #dee2e6; }
+
+.btn-save {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-save:hover { background: #218838; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

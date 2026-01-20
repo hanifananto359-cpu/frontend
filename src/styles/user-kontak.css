@@ -1,0 +1,140 @@
+/* src/styles/user-kontak.css */
+
+.contact-page {
+  font-family: 'Inter', sans-serif; /* Pastikan font modern */
+  background-color: #f0f4f8; /* Background sedikit lebih soft */
+  min-height: 100vh;
+  color: #334155;
+  padding-bottom: 50px;
+}
+
+/* === HEADER BARU (ANIMASI KEREN) === */
+.public-nav {
+  display: flex;
+  justify-content: center; /* Posisi Tengah */
+  align-items: center;
+  padding: 20px 0;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* Efek Kaca (Glassmorphism) */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  
+  /* Animasi Gradasi Warna Berjalan */
+  background: linear-gradient(
+    to right,
+    #2563eb 0%,
+    #06b6d4 25%,
+    #8b5cf6 50%,
+    #06b6d4 75%,
+    #2563eb 100%
+  );
+  background-size: 200% auto;
+  color: #000;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  animation: shine 4s linear infinite;
+  /* Text Shadow Glow */
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.3));
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* === HEADER TEXT BAWAH === */
+.contact-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+.contact-header h1 { font-size: 28px; color: #1e293b; margin-bottom: 8px; font-weight: 800; }
+.contact-header p { color: #64748b; font-size: 14px; }
+
+/* === LAYOUT UTAMA === */
+.contact-container {
+  max-width: 900px; /* Sedikit lebih ramping agar rapi */
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* === KARTU KIRI (INFO) === */
+.info-card {
+  flex: 1;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
+  border: 1px solid white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-item {
+  display: flex; align-items: center; margin-bottom: 25px;
+}
+
+.icon-box {
+  width: 50px; height: 50px; 
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  color: #2563eb;
+  border-radius: 14px; 
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-right: 18px; 
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+  flex-shrink: 0;
+}
+
+.info-text h3 { margin: 0 0 3px; font-size: 16px; font-weight: 700; color: #0f172a; }
+.info-text p { margin: 0; color: #64748b; font-size: 14px; line-height: 1.5; }
+
+/* Tombol WA */
+.btn-wa {
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #25D366, #128C7E); /* Gradasi WA */
+  color: white;
+  font-weight: 700; border-radius: 14px; text-decoration: none;
+  margin-top: 15px; 
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3); 
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+.btn-wa:hover { 
+  transform: translateY(-3px) scale(1.02); 
+  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* === KARTU KANAN (PETA) === */
+.map-card {
+  flex: 1;
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
+  border: 4px solid white;
+  min-height: 350px;
+}
+.map-frame { width: 100%; height: 100%; border: 0; }
+
+/* Responsif HP */
+@media (max-width: 768px) {
+  .contact-container { flex-direction: column; }
+  .map-card { height: 300px; }
+  .brand-title { font-size: 24px; }
+}

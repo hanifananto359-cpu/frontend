@@ -1,0 +1,111 @@
+/* Layout Gelap Utama */
+.admin-container {
+  background-color: #0f172a; /* Biru Gelap/Hitam */
+  min-height: 100vh;
+  padding: 40px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #e2e8f0;
+}
+
+.admin-header h1 { margin: 0; font-size: 24px; color: white; }
+.admin-header p { color: #94a3b8; margin-top: 5px; margin-bottom: 30px; }
+
+/* Grid System */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* Kartu Admin */
+.admin-card {
+  background-color: #1e293b; /* Card lebih terang dikit */
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  transition: 0.2s;
+}
+
+.admin-card:hover { border-color: #3b82f6; }
+
+/* Bagian Atas */
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.order-id { font-size: 12px; color: #64748b; font-weight: bold; letter-spacing: 1px; }
+
+/* Badge Status */
+.badge { padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.badge.pending { background: #fff7ed; color: #c2410c; }
+.badge.proses { background: #eff6ff; color: #1d4ed8; }
+.badge.selesai { background: #059669; color: #ecfdf5; } /* Hijau Selesai */
+.badge.batal { background: #fef2f2; color: #b91c1c; }
+
+/* Info User */
+.cust-name { margin: 0 0 10px 0; font-size: 18px; color: white; }
+
+.item-box {
+  background: #334155; padding: 10px; border-radius: 8px;
+  color: #bfdbfe; font-size: 14px; margin-bottom: 15px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.cust-details p { margin: 5px 0; font-size: 13px; color: #94a3b8; }
+.divider { border: 0; border-top: 1px solid #334155; margin: 15px 0; }
+
+/* Footer Harga & Select */
+.card-bottom { display: flex; justify-content: space-between; align-items: center; }
+
+.label { font-size: 10px; color: #64748b; font-weight: bold; margin: 0; }
+.total-price { 
+  font-size: 20px; font-weight: bold; margin: 0; 
+  color: #38bdf8; /* Biru Neon */
+}
+
+.status-select {
+  background: #0f172a; color: white; border: 1px solid #475569;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer; outline: none;
+}
+.status-select:focus { border-color: #38bdf8; }
+
+/* Loader */
+.loader-admin {
+  border: 4px solid #1e293b; border-top: 4px solid #38bdf8;
+  border-radius: 50%; width: 40px; height: 40px;
+  animation: spin 1s linear infinite; margin: 50px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ... CSS LAMA BIARKAN SAJA ... */
+
+/* Container Action (Agar tombol dan select sejajar) */
+.action-section {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Jarak antara dropdown dan tombol hapus */
+}
+
+/* Tombol Hapus Merah */
+.btn-delete {
+  background-color: #ef4444; /* Merah */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+}
+
+.btn-delete:hover {
+  background-color: #dc2626; /* Merah lebih gelap */
+  transform: scale(1.05);
+  box-shadow: 0 6px 10px rgba(239, 68, 68, 0.4);
+}
+
+.btn-delete:active {
+  transform: scale(0.95);
+}

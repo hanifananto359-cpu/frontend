@@ -1,0 +1,170 @@
+/* =========================================
+   1. ANIMATED BACKGROUND (GAYA BARU)
+   ========================================= */
+.animated-bg-page {
+    /* Background Gradient Bergerak */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite; /* Animasi gerak */
+    
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Form selalu di tengah layar */
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   2. GLASS CARD (KARTU KACA)
+   ========================================= */
+.glass-container {
+    background: rgba(255, 255, 255, 0.95); /* Putih agak transparan */
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Shadow mewah */
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    
+    /* Animasi Masuk (Slide Up) */
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   3. HEADER & TOMBOL
+   ========================================= */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    color: #1e293b;
+    margin: 10px 0 5px;
+    font-size: 1.8rem;
+}
+
+.form-header p {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   4. FORM INPUT (MODERN)
+   ========================================= */
+.animated-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.animated-form input, 
+.animated-form select, 
+.animated-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0; /* Border abu muda */
+    border-radius: 12px;
+    font-size: 1rem;
+    
+    /* Warna Teks PASTI HITAM */
+    background-color: #f8fafc; 
+    color: #0f172a;
+    
+    transition: all 0.3s ease;
+}
+
+/* Efek saat diketik */
+.animated-form input:focus, 
+.animated-form select:focus, 
+.animated-form textarea:focus {
+    border-color: #23a6d5; /* Border jadi biru tosca */
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(35, 166, 213, 0.2); /* Glow effect */
+    outline: none;
+}
+
+.animated-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* =========================================
+   5. TOMBOL SUBMIT (GRADIENT)
+   ========================================= */
+.submit-btn {
+    margin-top: 10px;
+    padding: 16px;
+    border: none;
+    border-radius: 50px; /* Tombol bulat */
+    
+    /* Gradient Button */
+    background: linear-gradient(90deg, #e73c7e, #23a6d5);
+    background-size: 200% auto;
+    
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.5s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.submit-btn:hover {
+    background-position: right center; /* Efek gerak saat hover */
+    transform: scale(1.02);
+}
+
+.submit-btn:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}

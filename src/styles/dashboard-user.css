@@ -1,0 +1,212 @@
+/* --- VARIABEL TEMA PUTIH --- */
+:root {
+  --bg-body: #f8f9fa;       /* Background Halaman (Abu sangat muda) */
+  --bg-white: #ffffff;      /* Background Kartu (Putih bersih) */
+  --primary: #2563eb;       /* Warna Biru Utama */
+  --text-dark: #1e293b;     /* Warna Teks Judul */
+  --text-grey: #64748b;     /* Warna Teks Deskripsi */
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* --- WRAPPER UTAMA --- */
+.user-dashboard-light {
+  background-color: var(--bg-body);
+  min-height: 100vh;
+  padding: 30px;
+  color: var(--text-dark);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- 1. HEADER --- */
+.light-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-white);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 30px;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-dark);
+}
+.logo-text span { color: var(--primary); }
+.logo-motto { margin: 5px 0 0; color: var(--text-grey); font-size: 0.9rem; }
+
+.header-time-box { text-align: right; }
+.time-big { font-size: 1.8rem; font-weight: bold; color: var(--primary); margin: 0; line-height: 1; }
+.date-small { font-size: 0.9rem; color: var(--text-grey); margin-top: 5px; text-transform: uppercase; font-weight: 600; }
+
+/* --- 2. HERO SLIDER --- */
+.hero-light-section {
+  position: relative;
+  height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  margin-bottom: 40px;
+}
+
+.hero-slide {
+  position: absolute; width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 0.8s ease-in-out;
+}
+.hero-slide.active { opacity: 1; }
+
+/* Overlay tetap agak gelap supaya tulisan putih terbaca */
+.slide-overlay-light {
+  background: rgba(0, 0, 0, 0.4); 
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+
+.slide-content-center h2 {
+  color: white; font-size: 3rem; margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.slide-content-center p {
+  color: #f1f5f9; font-size: 1.2rem;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.slider-dots {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 5;
+}
+.dot { width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; transition: 0.3s; }
+.dot.active { background: white; transform: scale(1.2); }
+
+/* --- 3. BRAND SECTIONS (NEW) --- */
+.brands-section {
+  text-align: center;
+  margin-bottom: 50px;
+  padding: 0 10px;
+}
+
+.brands-section h3 {
+  color: var(--text-grey);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.brands-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.brand-card {
+  background: var(--bg-white);
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s;
+  border: 1px solid #e2e8f0;
+}
+
+.brand-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+
+.brand-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* Membuat logo agak hitam putih (grayscale) agar rapi, pas dihover jadi berwarna */
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: all 0.3s;
+}
+
+.brand-card:hover .brand-logo-img { filter: grayscale(0%); opacity: 1; }
+
+/* --- 4. SERVICES GRID --- */
+.services-light-section { margin-bottom: 50px; }
+.section-title { text-align: center; margin-bottom: 30px; }
+.section-title h3 { font-size: 2rem; color: var(--text-dark); margin-bottom: 10px; }
+.underline { width: 60px; height: 4px; background: var(--primary); margin: 0 auto; border-radius: 2px; }
+
+.services-light-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px;
+}
+
+.service-light-card {
+  background: var(--bg-white);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.service-light-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.icon-circle {
+  font-size: 2.5rem;
+  background: #eff6ff; /* Biru sangat muda */
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px auto;
+  color: var(--primary);
+}
+
+.service-light-card h4 { font-size: 1.2rem; color: var(--text-dark); margin-bottom: 10px; }
+.service-light-card p { font-size: 0.9rem; color: var(--text-grey); line-height: 1.5; }
+
+/* --- 5. CONTACT BANNER --- */
+.contact-light-banner {
+  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.contact-info h3 { margin: 0 0 10px; font-size: 1.6rem; }
+.contact-info p { margin: 0; opacity: 0.9; }
+
+.btn-contact {
+  background: white; color: var(--primary);
+  border: none; padding: 12px 25px;
+  font-weight: bold; border-radius: 30px; font-size: 1rem;
+  cursor: pointer; transition: 0.3s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.btn-contact:hover { transform: scale(1.05); box-shadow: 0 6px 10px rgba(0,0,0,0.2); }
+
+/* --- ANIMATIONS --- */
+.animate-fade-in { animation: fadeIn 1s ease-out; }
+.animate-slide-up { animation: slideUp 1s ease-out; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .light-header { flex-direction: column; text-align: center; gap: 15px; }
+  .header-time-box { text-align: center; }
+  .contact-light-banner { flex-direction: column; text-align: center; gap: 20px; }
+  .slide-content-center h2 { font-size: 2rem; }
+}

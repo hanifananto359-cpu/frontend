@@ -1,0 +1,85 @@
+/* Layout Utama */
+.settings-container {
+    padding: 30px;
+    background-color: #1a1a2e; /* Dark Blue Background */
+    min-height: 100vh;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Card Form */
+.settings-card {
+    background-color: #16213e;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid #2a2a4a;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #4cc9f0; /* Warna Biru Muda Neon */
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #0f3460;
+    border: 1px solid #2a2a4a;
+    border-radius: 6px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4cc9f0;
+    box-shadow: 0 0 8px rgba(76, 201, 240, 0.2);
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #2a2a4a;
+    margin: 25px 0;
+}
+
+/* Tombol */
+.form-actions {
+    text-align: right;
+}
+
+.btn-save-settings {
+    background-color: #4361ee;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+}
+
+.btn-save-settings:hover {
+    background-color: #3f37c9;
+    transform: translateY(-2px);
+}
+
+.btn-save-settings:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}

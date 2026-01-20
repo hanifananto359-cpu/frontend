@@ -1,0 +1,189 @@
+/* ===============================
+   RESET & ROOT
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e5e7eb, #f8fafc);
+}
+
+/* ===============================
+   SIDEBAR
+================================ */
+.dashboard-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #2563eb, #1e40af);
+  color: #fff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOGO */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.sidebar-logo img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.sidebar-logo span {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* MENU */
+.sidebar-menu {
+  list-style: none;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar-menu li:hover,
+.sidebar-menu .active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* LOGOUT */
+.sidebar-menu .logout {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===============================
+   MAIN CONTENT
+================================ */
+.dashboard-main {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 32px;
+  color: #1e3a8a;
+}
+
+.dashboard-header p {
+  margin-top: 6px;
+  color: #64748b;
+}
+
+/* ===============================
+   STAT CARDS
+================================ */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.dash-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-6px);
+}
+
+.dash-card h3 {
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.dash-card span {
+  font-size: 34px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dashboard-sidebar {
+  animation: slideLeft 0.6s ease;
+}
+
+.dashboard-main {
+  animation: fadeUp 0.6s ease;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .dashboard-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .dashboard-main {
+    padding: 25px;
+  }
+}

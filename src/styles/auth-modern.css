@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- ANIMATED BACKGROUND --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  /* Gradient bergerak */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- CARD UTAMA (Muncul dari bawah) --- */
+.auth-card {
+  display: flex;
+  width: 900px;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.95); /* Sedikit transparan */
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  min-height: 550px;
+  backdrop-filter: blur(10px); /* Efek kaca buram */
+  
+  /* Animasi Masuk */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- BAGIAN KIRI (BIRU) --- */
+.auth-left {
+  flex: 1;
+  background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+  padding: 40px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek lingkaran dekorasi di background kiri */
+.auth-left::before, .auth-left::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  z-index: 0;
+}
+.auth-left::before { width: 200px; height: 200px; top: -50px; left: -50px; }
+.auth-left::after { width: 150px; height: 150px; bottom: -30px; right: -30px; }
+
+.auth-content-left {
+  position: relative;
+  z-index: 1;
+  /* Animasi teks muncul bertahap */
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Logo Floating (Melayang) */
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.auth-logo img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  padding: 4px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.auth-logo span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Running Text Box */
+.marquee-box {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- BAGIAN KANAN (FORM) --- */
+.auth-right {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #fff;
+  
+  /* Animasi muncul sedikit telat biar elegan */
+  opacity: 0;
+  animation: fadeIn 1s forwards 0.5s; /* Delay 0.5s */
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.auth-right h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.welcome-text {
+  color: #888;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+}
+
+/* --- INPUT FIELDS --- */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  transition: 0.3s;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 15px 15px 45px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000; /* Text Hitam Pekat */
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Efek saat input diklik */
+.input-group input:focus {
+  border-color: #4361ee;
+  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.15);
+  transform: scale(1.02); /* Sedikit membesar */
+}
+
+.input-group input:focus + i {
+  color: #4361ee;
+  transform: translateY(-50%) scale(1.2);
+}
+
+/* Placeholder Styling */
+.input-group input::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* --- BUTTONS --- */
+button[type="submit"] {
+  width: 100%;
+  background: linear-gradient(90deg, #4361ee, #3a0ca3);
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+  margin-top: 10px;
+}
+
+/* Efek Hover Tombol: Goyang & Naik */
+button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(67, 97, 238, 0.5);
+  background: linear-gradient(90deg, #3a0ca3, #4361ee);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* --- LINKS --- */
+.footer-links {
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #4361ee;
+}
+
+/* Tombol WA */
+.wa-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #25D366 !important;
+  font-weight: bold;
+  padding: 10px;
+  border: 1px dashed #25D366;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.wa-button:hover {
+  background-color: #eafff0;
+  transform: scale(1.02);
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    height: auto;
+  }
+  .auth-left {
+    padding: 30px;
+    min-height: 250px;
+  }
+}

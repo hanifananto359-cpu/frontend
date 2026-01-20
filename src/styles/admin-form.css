@@ -1,0 +1,121 @@
+/* === BACKGROUND HALAMAN TAMBAH DATA === */
+.admin-form-page {
+  min-height: 100vh;
+  background-color: #0f172a; /* Slate 900 (Gelap) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* === KARTU FORM === */
+.admin-form-card {
+  background-color: #1e293b; /* Slate 800 */
+  width: 100%;
+  max-width: 700px; /* Sedikit lebih lebar */
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+  border: 1px solid #334155;
+  color: #f1f5f9;
+}
+
+/* Header Form */
+.admin-form-header h2 { margin: 0 0 10px 0; color: #f8fafc; font-size: 1.6rem; }
+.admin-form-header p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 30px; }
+
+/* Tombol Kembali */
+.admin-btn-back {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+.admin-btn-back:hover { color: #38bdf8; transform: translateX(-5px); }
+
+/* === INPUT FIELDS === */
+.admin-form-group { margin-bottom: 20px; }
+
+.admin-form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.admin-form-input, 
+.admin-form-select, 
+.admin-form-textarea {
+  width: 100%;
+  background-color: #0f172a; /* Input Gelap */
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box; /* Agar padding tidak merusak lebar */
+}
+
+/* Placeholder */
+.admin-form-input::placeholder,
+.admin-form-textarea::placeholder { color: #475569; }
+
+/* Focus Effect */
+.admin-form-input:focus, 
+.admin-form-select:focus, 
+.admin-form-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  background-color: #162032;
+}
+
+/* === TOMBOL SUBMIT === */
+.admin-btn-submit {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.admin-btn-submit:hover {
+  background: linear-gradient(to right, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+/* ... CSS yang lama biarkan saja, TAMBAHKAN INI DI BAWAH ... */
+
+/* Styling Input File agar rapi */
+input[type="file"]::file-selector-button {
+  margin-right: 15px;
+  border: none;
+  background: #334155;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fbbf24; /* Warna teks tombol kuning emas */
+  cursor: pointer;
+  transition: background .2s ease-in-out;
+  font-weight: bold;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #475569;
+}

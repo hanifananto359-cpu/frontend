@@ -1,0 +1,177 @@
+/* =========================================
+   1. GLOBAL RESET & LAYOUT SETUP
+   ========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* Scroll hanya di konten */
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; /* Font modern */
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+.app-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* =========================================
+   2. SIDEBAR (PREMIUM LOOK)
+   ========================================= */
+.sidebar {
+  width: 270px; /* Sedikit diperlebar agar lega */
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 20;
+  
+  /* Hapus border biasa, ganti dengan bayangan halus */
+  border-right: none;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02); 
+}
+
+/* Header Sidebar (Logo) */
+.sidebar-header {
+  height: 80px; /* Lebih tinggi sedikit */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sidebar-header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.brand-info h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 2px;
+  letter-spacing: -0.5px;
+}
+
+.brand-info small {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Container Menu */
+.sidebar-nav {
+  padding: 24px 16px; /* Memberi jarak dalam */
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Jarak antar item menu */
+}
+
+/* Label Kategori (MENU UTAMA, TRANSAKSI, dll) */
+.nav-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 700;
+  margin: 20px 0 8px 12px; /* Jarak agar rapi */
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Style Link Menu */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  width: 100%;
+  text-decoration: none;
+  color: #64748b;
+  border-radius: 12px; /* Lebih melengkung */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Efek Hover (Saat mouse lewat) */
+.nav-link:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  transform: translateX(3px); /* Gerak sedikit ke kanan */
+}
+
+/* State Active (Menu yang sedang dibuka) */
+.nav-link.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); /* Gradasi Biru */
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); /* Efek Glowing */
+  font-weight: 600;
+}
+
+.nav-spacer { flex-grow: 1; }
+
+/* Tombol Logout */
+.btn-logout {
+  margin-top: 15px;
+  color: #ef4444 !important;
+  font-weight: 600;
+}
+.btn-logout:hover {
+  background-color: #fef2f2 !important;
+  color: #dc2626 !important;
+  transform: none; /* Jangan gerak untuk logout */
+}
+
+/* =========================================
+   3. MAIN WRAPPER & HEADER (KANAN)
+   ========================================= */
+.main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f8fafc;
+}
+
+.top-header {
+  height: 80px; /* Samakan dengan sidebar header */
+  min-height: 80px;
+  background: white;
+  border-bottom: 1px solid #f1f5f9; /* Border lebih halus */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px; /* Padding lebih lega */
+  z-index: 10;
+}
+
+.top-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+}
+
+.page-content-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 40px; /* Padding konten lebih lega */
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .top-header { padding: 0 20px; height: 70px; min-height: 70px; }
+  .top-header h2 { font-size: 1.2rem; }
+  .page-content-scroll { padding: 20px; }
+}

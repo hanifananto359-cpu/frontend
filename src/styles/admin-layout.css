@@ -1,0 +1,134 @@
+/* --- 1. SETTING UTAMA LAYOUT --- */
+.admin-app {
+  display: flex;
+  height: 100vh;        /* Kunci Tinggi Layar */
+  overflow: hidden;     /* Hilangkan Scroll Browser */
+  background-color: #020617; /* Warna dasar sangat gelap */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+}
+
+/* --- 2. SIDEBAR PREMIUM --- */
+.admin-sidebar {
+  width: 260px;
+  background-color: #0f172a; /* Warna Sidebar sedikit lebih terang dari background */
+  display: flex;
+  flex-direction: column;
+  padding: 25px 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05); /* Garis pemisah halus */
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+/* Logo Area */
+.sidebar-logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 40px;
+  padding-left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Efek Text Gradient */
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Menu List */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Jarak antar menu */
+  flex: 1;
+}
+
+/* Item Menu Biasa */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #94a3b8; /* Warna teks tidak aktif (abu) */
+  text-decoration: none;
+  border-radius: 12px; /* Sudut tumpul modern */
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent; /* Persiapan untuk border */
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: white;
+}
+
+/* --- ITEM MENU AKTIF (CANTIKNYA DISINI) --- */
+.menu-item.active {
+  background: rgba(56, 189, 248, 0.1); /* Biru Transparan */
+  color: #38bdf8; /* Teks Biru Neon */
+  border: 1px solid rgba(56, 189, 248, 0.2); /* Border tipis biru */
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1); /* Efek cahaya (Glow) */
+}
+
+/* Badge Notifikasi (Angka Merah) */
+.badge {
+  margin-left: auto;
+  background-color: #ef4444;
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* Tombol Logout */
+.logout-btn {
+  margin-top: auto;
+  padding: 14px;
+  background: rgba(239, 68, 68, 0.05);
+  color: #fca5a5;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* --- 3. AREA KONTEN (SCROLLABLE) --- */
+.admin-content {
+  flex: 1;
+  height: 100%;       /* Full Tinggi */
+  overflow-y: auto;   /* Scrollbar pindah kesini */
+  position: relative;
+  
+  /* Background dengan sedikit cahaya di tengah atas */
+  background: radial-gradient(circle at 50% -20%, #1e293b 0%, #020617 40%);
+}
+
+/* --- 4. KUSTOMISASI SCROLLBAR (Supaya tidak kaku) --- */
+.admin-content::-webkit-scrollbar {
+  width: 8px;
+}
+.admin-content::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.admin-content::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+.admin-content::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

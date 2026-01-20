@@ -1,0 +1,208 @@
+/* src/styles/AdminInventory.css */
+
+/* --- TEMA GELAP ADMIN --- */
+.inventory-container {
+  padding: 20px;
+  background-color: #141b2d; /* Latar belakang gelap utama */
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #e0e0e0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1f2940; /* Latar kartu gelap */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  margin-bottom: 25px;
+  border-left: 5px solid #3e4396;
+}
+
+.header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.header p {
+  color: #a3a3a3;
+  margin: 5px 0 0 0;
+}
+
+.btn-add {
+  background-color: #3e4396;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-add:hover {
+  background-color: #535ac8;
+}
+
+/* Grid Kartu */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.item-card {
+  background: #1f2940;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  border: 1px solid #2d3748;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+  border-color: #4cceac;
+}
+
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: #2d3748;
+  opacity: 0.9;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.badge-brand { background: #2d3748; color: #a3a3a3; margin-right: 5px; }
+.badge-stock { background: #0c4a6e; color: #38bdf8; }
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4cceac; /* Hijau neon */
+  margin: 10px 0;
+}
+
+/* Tombol Aksi */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-edit {
+  flex: 1;
+  background: #dbb314; /* Kuning gelap */
+  color: #1a1a1a;
+  border: none;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-delete {
+  flex: 1;
+  background: #e14242; /* Merah */
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-edit:hover { background: #f6cd28; }
+.btn-delete:hover { background: #ff5252; }
+
+/* Modal Dark */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); /* Lebih gelap */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-box {
+  background: #1f2940;
+  padding: 25px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #3e4396;
+  color: #fff;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #2d3748;
+  padding-bottom: 10px;
+}
+
+.modal-header h3 { color: #fff; margin: 0; }
+.close-btn { color: #fff; background: none; border: none; font-size: 20px; cursor: pointer; }
+
+.form-group label {
+  color: #a3a3a3;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-group input, 
+.form-group select {
+  background: #141b2d;
+  color: #fff;
+  border: 1px solid #2d3748;
+  padding: 10px;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  outline: none;
+  border-color: #3e4396;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-cancel { background: #4a5568; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+.btn-save { background: #4cceac; color: #141b2d; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
